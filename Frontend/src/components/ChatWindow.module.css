@@ -1,0 +1,30 @@
+.chat {
+  height: 360px;
+  overflow-y: auto;
+  border: 2px solid var(--border-dark);
+  padding: 12px 14px;
+  text-align: left;
+}
+
+.message {
+  margin: 0 0 1.2em;
+  line-height: 1.4;
+  white-space: pre-wrap;
+  /* Hanging indent: wrapped lines sit under the text, not under the speaker label */
+  padding-left: 2.4em;
+  text-indent: -2.4em;
+}
+
+.speaker {
+  font-weight: 500;
+}
+
+.typing {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.placeholder {
+  color: var(--muted);
+  margin: 0;
+}
