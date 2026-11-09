@@ -1,0 +1,99 @@
+.backdrop {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--backdrop);
+}
+
+.card {
+  width: 100%;
+  max-width: 600px;
+  background: #fff;
+  padding: 24px 40px 40px;
+  border-radius: 4px;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 0.4);
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 400;
+  text-align: center;
+  margin: 0 0 20px;
+}
+
+.job-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  font-size: 1.1rem;
+}
+
+.job-row label {
+  white-space: nowrap;
+}
+
+.job-row .input {
+  flex: 1;
+  font-size: 1.15rem;
+}
+
+.input {
+  min-width: 0;
+  font: inherit;
+  padding: 10px;
+  border: 2px solid var(--accent);
+  outline: none;
+  color: var(--text);
+  background: #fff;
+}
+
+.input:focus {
+  box-shadow: 0 0 0 3px rgb(18 160 215 / 0.25);
+}
+
+.input:disabled {
+  background: #f4f6f8;
+}
+
+.button {
+  font: inherit;
+  font-size: 1.1rem;
+  padding: 10px 18px;
+  color: #fff;
+  background: var(--accent);
+  border: 2px solid var(--border-dark);
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--accent-dark);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button-secondary {
+  color: var(--text);
+  background: #fff;
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: #eef6fb;
+}
+
+.error {
+  color: #b42318;
+  margin: 8px 0 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 20px;
+  }
+}

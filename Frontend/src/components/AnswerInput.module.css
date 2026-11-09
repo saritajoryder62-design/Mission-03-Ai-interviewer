@@ -1,0 +1,13 @@
+.row {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.answer {
+  flex: 1;
+}
+
+.submit {
+  width: 140px;
+}
