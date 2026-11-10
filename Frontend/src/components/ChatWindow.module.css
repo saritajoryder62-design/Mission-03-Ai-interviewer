@@ -1,30 +1,113 @@
-.chat {
-  height: 360px;
+.chatWindow {
+  height: 470px;
   overflow-y: auto;
-  border: 2px solid var(--border-dark);
-  padding: 12px 14px;
-  text-align: left;
+  margin: 16px;
+  border: 2px solid var(--border-chat);
+  border-radius: var(--radius-md);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
 }
 
-.message {
-  margin: 0 0 1.2em;
-  line-height: 1.4;
-  white-space: pre-wrap;
-  /* Hanging indent: wrapped lines sit under the text, not under the speaker label */
-  padding-left: 2.4em;
-  text-indent: -2.4em;
+.msg {
+  display: flex;
+  gap: 12px;
+  max-width: 88%;
+}
+
+.msgUser {
+  align-self: flex-end;
+  flex-direction: row-reverse;
+}
+
+.msgBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.msgUser .msgBody {
+  align-items: flex-end;
+}
+
+.avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.msgAi .avatar {
+  background: var(--green);
+  color: var(--green-ink);
+}
+
+.msgUser .avatar {
+  background: var(--accent);
+  color: #fff;
 }
 
 .speaker {
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-faint);
+}
+
+.bubble {
+  padding: 14px 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.msgAi .bubble {
+  background: var(--bg-ai-bubble);
+  border-radius: 4px 14px 14px 14px;
+}
+
+.msgUser .bubble {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 14px 4px 14px 14px;
 }
 
 .typing {
-  color: var(--muted);
+  color: var(--text-faint);
   font-style: italic;
 }
 
+.waiting,
 .placeholder {
-  color: var(--muted);
   margin: 0;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+.waiting {
+  /* Line up with the bubble text, past the avatar */
+  padding-left: 48px;
+  margin-top: -10px;
+}
+
+.placeholder {
+  margin: auto;
+  text-align: center;
+  font-size: 15px;
+}
+
+@media (max-width: 480px) {
+  .chatWindow {
+    height: 60vh;
+    padding: 20px 14px;
+  }
+
+  .msg {
+    max-width: 100%;
+  }
 }

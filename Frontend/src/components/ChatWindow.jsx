@@ -1,20 +1,35 @@
 import { useEffect, useRef } from "react";
 import styles from "./ChatWindow.module.css";
 
-function ChatWindow({ history, loading, started }) {
-  const endRef = useRef(null);
+function Message({ role, children, className = "" }) {
+  const isUser = role === "user";
+  return (
+    <div className={`${styles.msg} ${isUser ? styles.msgUser : styles.msgAi}`}>
+      <div className={styles.avatar} aria-hidden="true">
+        {isUser ? "Me" : "AI"}
+      </div>
+      <div className={styles.msgBody}>
+        <span className={styles.speaker}>{isUser ? "You" : "Interviewer"}</span>
+        <div className={`${styles.bubble} ${className}`}>{children}</div>
+      </div>
+    </div>
+  );
+}
 
-  // Keep the newest message in view.
+function ChatWindow({ history, loading, started }) {
+  const windowRef = useRef(null);
+
+  // Keep the newest message in view/scroll down when new messages appear automatically
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
+    const el = windowRef.current;
+    if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }, [history, loading]);
 
   const visible = history.filter((m) => !m.hidden);
-  const awaitingAnswer =
-    started && !loading && visible.at(-1)?.role === "model";
+  const awaitingAnswer = started && !loading && visible.at(-1)?.role === "model";
 
   return (
-    <div className={styles.chat} aria-live="polite">
+    <div ref={windowRef} className={styles.chatWindow} aria-live="polite">
       {!started && (
         <p className={styles.placeholder}>
           Enter a job title and press Start to begin your interview.
@@ -22,27 +37,20 @@ function ChatWindow({ history, loading, started }) {
       )}
 
       {visible.map((msg, i) => (
-        <p key={i} className={styles.message}>
-          <span className={styles.speaker}>
-            {msg.role === "model" ? "Interviewer:" : "Me:"}
-          </span>{" "}
+        <Message key={i} role={msg.role}>
           {msg.text}
-        </p>
+        </Message>
       ))}
 
       {loading && (
-        <p className={`${styles.message} ${styles.typing}`}>
-          Interviewer is typing...
-        </p>
+        <Message role="model" className={styles.typing}>
+          Interviewer is typing…
+        </Message>
       )}
 
       {awaitingAnswer && (
-        <p className={styles.message}>
-          <span className={styles.speaker}>Me:</span>
-        </p>
+        <p className={styles.waiting}>Interviewer is waiting for your answer…</p>
       )}
-
-      <div ref={endRef} />
     </div>
   );
 }

@@ -57,44 +57,64 @@ function App() {
     }
   }
 
-  return (
-    <main className="backdrop">
-      <section className="card">
-        <h1 className="title">AI Mock Interviewer</h1>
+  // Number of interviewer messages shown so far, for the status label.
+  const questionNumber = history.filter((m) => m.role === "model").length;
 
-        <form className="job-row" onSubmit={handleStart}>
-          <label htmlFor="job-title">Job Title:</label>
-          <input
-            id="job-title"
-            className="input"
-            type="text"
-            value={jobTitle}
-            onChange={(e) => setJobTitle(e.target.value)}
-            placeholder="e.g. Junior Developer"
-            disabled={started}
-          />
-          {started ? (
-            <button type="button" className="button button-secondary" onClick={handleRestart}>
-              Restart
-            </button>
-          ) : (
-            <button type="submit" className="button" disabled={!jobTitle.trim()}>
-              Start
+  return (
+    <div className="page">
+      <main className="interviewer">
+        <header className="interviewer-header">
+          <div>
+            <span className="eyebrow">Mission 3 · Interview practice</span>
+            <h1>AI Mock Interviewer</h1>
+            <p className="subtitle">
+              Answer each question as you would in a real interview. Feedback arrives at the end.
+            </p>
+          </div>
+          {started && (
+            <button type="button" className="btn-restart" onClick={handleRestart}>
+              <span aria-hidden="true">↻</span> Restart
             </button>
           )}
-        </form>
+        </header>
 
-        <ChatWindow history={history} loading={loading} started={started} />
+        <section className="card">
+          <form className="job-bar" onSubmit={handleStart}>
+            <label htmlFor="job">Job title</label>
+            <input
+              id="job"
+              type="text"
+              value={jobTitle}
+              onChange={(e) => setJobTitle(e.target.value)}
+              placeholder="e.g. Junior Developer"
+              disabled={started}
+            />
+            {started ? (
+              <span className="status">
+                <span className="dot" />
+                Question {questionNumber}
+              </span>
+            ) : (
+              <button type="submit" className="btn-start" disabled={!jobTitle.trim()}>
+                Start
+              </button>
+            )}
+          </form>
 
-        {error && (
-          <p className="error" role="alert">
-            {error}
-          </p>
-        )}
+          <ChatWindow history={history} loading={loading} started={started} />
 
-        <AnswerInput onSubmit={handleSubmit} disabled={!started || loading} />
-      </section>
-    </main>
+          {error && (
+            <p className="error" role="alert">
+              {error}
+            </p>
+          )}
+
+          <AnswerInput onSubmit={handleSubmit} disabled={!started || loading} />
+        </section>
+
+        <p className="hint">Press Enter to submit · Shift + Enter for a new line</p>
+      </main>
+    </div>
   );
 }
 
