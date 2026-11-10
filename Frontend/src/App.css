@@ -1,99 +1,170 @@
-.backdrop {
+.page {
   min-height: 100vh;
+  padding: 48px 24px;
   display: flex;
-  align-items: center;
   justify-content: center;
-  padding: 24px;
-  background: var(--backdrop);
 }
 
-.card {
+.interviewer {
   width: 100%;
-  max-width: 600px;
-  background: #fff;
-  padding: 24px 40px 40px;
-  border-radius: 4px;
-  box-shadow: 0 8px 32px rgb(0 0 0 / 0.4);
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
 }
 
-.title {
-  font-size: 1.25rem;
-  font-weight: 400;
-  text-align: center;
-  margin: 0 0 20px;
+/* Header */
+.interviewer-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
-.job-row {
+.interviewer-header > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.interviewer-header h1 {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+.btn-restart {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--green);
+  background: var(--green);
+  color: var(--green-ink);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 8px;
-  font-size: 1.1rem;
+  gap: 8px;
 }
 
-.job-row label {
-  white-space: nowrap;
+.btn-restart:hover {
+  filter: brightness(0.95);
 }
 
-.job-row .input {
+/* Card */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.job-bar {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--border-divider);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.job-bar label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.job-bar input {
   flex: 1;
-  font-size: 1.15rem;
-}
-
-.input {
-  min-width: 0;
+  min-width: 200px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-input);
+  background: var(--bg-input);
   font: inherit;
-  padding: 10px;
-  border: 2px solid var(--accent);
-  outline: none;
+  font-size: 15px;
   color: var(--text);
-  background: #fff;
 }
 
-.input:focus {
-  box-shadow: 0 0 0 3px rgb(18 160 215 / 0.25);
+.job-bar input:disabled {
+  color: var(--text);
+  cursor: default;
 }
 
-.input:disabled {
-  background: #f4f6f8;
-}
-
-.button {
-  font: inherit;
-  font-size: 1.1rem;
-  padding: 10px 18px;
-  color: #fff;
+.btn-start {
+  height: 44px;
+  padding: 0 20px;
+  border: none;
+  border-radius: var(--radius-sm);
   background: var(--accent);
-  border: 2px solid var(--border-dark);
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
 }
 
-.button:hover:not(:disabled) {
-  background: var(--accent-dark);
-}
-
-.button:disabled {
+.btn-start:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
 
-.button-secondary {
-  color: var(--text);
-  background: #fff;
+.status {
+  font-size: 13px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
-.button-secondary:hover:not(:disabled) {
-  background: #eef6fb;
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
 }
 
 .error {
-  color: #b42318;
-  margin: 8px 0 0;
-  font-size: 0.95rem;
+  margin: 0 16px 16px;
+  font-size: 14px;
+  color: var(--error);
 }
 
-@media (max-width: 520px) {
-  .card {
-    padding: 20px;
+.hint {
+  margin: 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-faint);
+}
+
+@media (max-width: 480px) {
+  .page {
+    padding: 32px 16px;
+  }
+
+  .interviewer-header h1 {
+    font-size: 30px;
   }
 }
